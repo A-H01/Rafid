@@ -1,0 +1,80 @@
+# =========================================================
+# Rafid | .gitignore
+# =========================================================
+
+# ---------- Environment & Secrets ----------
+.env
+.env.local
+.env.*.local
+*.secret
+secrets/
+
+# ---------- Python ----------
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ---------- Virtual Environments ----------
+venv/
+.venv/
+env/
+ENV/
+.virtualenv
+
+# ---------- Jupyter / IPython ----------
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ---------- Testing / Coverage ----------
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.hypothesis/
+
+# ---------- IDE ----------
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# ---------- Qdrant local storage ----------
+qdrant_storage/
+
+# ---------- Model caches ----------
+.cache/
+models/
+*.bin
+*.safetensors
+*.onnx
+
+# ---------- Logs ----------
+logs/
+*.log
+
+# ---------- Streamlit ----------
+.streamlit/secrets.toml
+
+# ---------- Data (keep samples, ignore heavy artifacts) ----------
+data/processed/
+data/*.zip
+data/*.tar.gz
+
+# ---------- Misc ----------
+*.pkl
+*.joblib
+tmp/
+temp/
