@@ -1,1 +1,1 @@
-"""طبقة الاسترجاع — Qdrant + BGE-M3."""
+"""طبقة الاسترجاع — Qdrant + OpenAI text-embedding-3-small."""

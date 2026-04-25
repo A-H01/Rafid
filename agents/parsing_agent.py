@@ -1,27 +1,67 @@
-"""
-وكيل المعالجة اللغوية (Parsing Agent)
-========================================
+"""Parsing Agent — normalizes Arabic text using pyarabic."""
+from __future__ import annotations
 
-Input:
-    - raw_essay: نص عربي خام من الطالب (قد يحتوي على أخطاء إملائية،
-      تشكيل مُفرط، أو حروف Arabizi).
+import re
+import time
+from datetime import datetime, timezone
 
-Output (يُكتب إلى GraphState):
-    - normalized_essay: النص المُطبَّع.
-    - linguistic_features: إحصائيات (عدد الكلمات، عدد الجمل،
-      نسبة المفردات الفريدة، وجود Arabizi، ...).
+try:
+    import pyarabic.araby as araby
+    _HAS_PYARABIC = True
+except ImportError:
+    _HAS_PYARABIC = False
 
-قواعد التطبيع:
-    - ة → ه  حسب السياق (نهاية الكلمة فقط).
-    - ى → ي  في غير أسماء العلم.
-    - إزالة التشكيل إن أفرط (أكثر من X% من الحروف).
-    - حذف الأحرف المتكررة الزائدة (مثل: "جميييل").
-    - كشف Arabizi (أحرف لاتينية داخل سياق عربي) والاحتفاظ بها
-      كعلامة في linguistic_features دون تعديلها.
+from graph.state import RafidGraphState, TraceEvent
 
-التنفيذ:
-    استخدم مكتبة ``pyarabic`` للتطبيع الأساسي.
-    لا تستخدم LLM هنا — الأداء أهم من الدقة القصوى في هذه الخطوة.
-"""
 
-# TODO(#parsing): تنفيذ الوكيل في المرحلة التالية.
+def _normalize(text: str) -> str:
+    if _HAS_PYARABIC:
+        text = araby.strip_tashkeel(text)
+        text = araby.normalize_hamza(text)
+        text = araby.normalize_lamalef(text)
+    # Normalize ة→ه at word endings and ى→ي
+    text = re.sub(r"ة\b", "ه", text)
+    text = re.sub(r"ى\b", "ي", text)
+    # Collapse repeated characters (جميييل → جميل)
+    text = re.sub(r"(.)\1{2,}", r"\1\1", text)
+    # Normalize whitespace
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def _has_arabizi(text: str) -> bool:
+    latin = sum(1 for c in text if c.isascii() and c.isalpha())
+    return latin > 5
+
+
+def parsing_agent(state: RafidGraphState) -> dict:
+    start = time.time()
+    raw = state["raw_essay"]
+    normalized = _normalize(raw)
+
+    words = normalized.split()
+    sentences = [s.strip() for s in re.split(r"[.،؟!]", normalized) if s.strip()]
+
+    features = {
+        "word_count": len(words),
+        "sentence_count": max(len(sentences), 1),
+        "avg_words_per_sentence": round(len(words) / max(len(sentences), 1), 1),
+        "char_count": len(normalized),
+        "has_arabizi": _has_arabizi(raw),
+        "unique_words": len(set(words)),
+    }
+
+    duration_ms = int((time.time() - start) * 1000)
+    trace: TraceEvent = {
+        "agent": "Parsing",
+        "action": f"Normalized {len(words)} words, {len(sentences)} sentences",
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "duration_ms": duration_ms,
+        "metadata": features,
+    }
+
+    return {
+        "normalized_essay": normalized,
+        "linguistic_features": features,
+        "agent_trace": state.get("agent_trace", []) + [trace],
+    }

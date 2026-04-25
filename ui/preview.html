@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رافِد | Rafid — Preview</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Tajawal', sans-serif; }
+    .gradient-header { background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); }
+    .score-ring { stroke-dasharray: 251; stroke-dashoffset: 0; transition: stroke-dashoffset 1s ease; }
+    .agent-line::before { content: ''; position: absolute; right: 19px; top: 40px; bottom: -8px; width: 2px; background: #e2e8f0; }
+    .agent-line:last-child::before { display: none; }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen">
+
+  <!-- Top Nav -->
+  <nav class="gradient-header text-white px-6 py-4 flex items-center justify-between shadow-lg">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 bg-white/20 rounded-lg flex items-center justify-center text-lg font-bold">ر</div>
+      <div>
+        <div class="font-bold text-lg leading-tight">رافِد</div>
+        <div class="text-blue-200 text-xs">نظام تصحيح المقالات العربية</div>
+      </div>
+    </div>
+    <div class="flex items-center gap-2 text-sm text-blue-200">
+      <span class="w-2 h-2 bg-green-400 rounded-full inline-block"></span>
+      5 وكلاء نشطون
+    </div>
+  </nav>
+
+  <div class="max-w-7xl mx-auto p-6 grid grid-cols-12 gap-6">
+
+    <!-- Sidebar -->
+    <aside class="col-span-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 sticky top-6">
+        <h2 class="font-bold text-slate-700 mb-4 text-sm uppercase tracking-wide">إعدادات المقال</h2>
+
+        <div class="space-y-4">
+          <div>
+            <label class="text-xs text-slate-500 block mb-1">المرحلة الدراسية</label>
+            <select class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>ثانوي-2</option>
+              <option>ثانوي-1</option>
+              <option>ثانوي-3</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 block mb-1">المادة</label>
+            <select class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>اللغة العربية</option>
+              <option>التعبير الكتابي</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 block mb-1">نوع المقال</label>
+            <select class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option>مقال حجاجي</option>
+              <option>مقال وصفي</option>
+              <option>مقال سردي</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-xs text-slate-500 block mb-1">رقم الطالب</label>
+            <input type="text" value="STU-001" class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm text-slate-700 bg-slate-50 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+        </div>
+
+        <div class="mt-6 pt-5 border-t border-slate-100">
+          <div class="text-xs text-slate-500 mb-3 font-medium">الوكلاء</div>
+          <div class="space-y-2">
+            <div class="flex items-center gap-2 text-xs text-slate-600"><span class="text-base">📝</span> Parsing — تطبيع النص</div>
+            <div class="flex items-center gap-2 text-xs text-slate-600"><span class="text-base">📚</span> Rubric — تحميل المعايير</div>
+            <div class="flex items-center gap-2 text-xs text-slate-600"><span class="text-base">⭐</span> Scoring — التقييم</div>
+            <div class="flex items-center gap-2 text-xs text-slate-600"><span class="text-base">🔍</span> Critic — المراجعة</div>
+            <div class="flex items-center gap-2 text-xs text-slate-600"><span class="text-base">💬</span> Feedback — التغذية الراجعة</div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="col-span-9 space-y-6">
+
+      <!-- Essay input -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <h2 class="font-bold text-slate-700 mb-3">نص المقال</h2>
+        <textarea
+          class="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-700 bg-slate-50 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500 leading-relaxed"
+          rows="7"
+          placeholder="الصق أو اكتب نص المقال هنا…"
+        >تُعدّ التكنولوجيا من أبرز مظاهر التطور البشري في العصر الحديث، إذ غيّرت وجه الحياة تغييراً جذرياً لم يشهد له التاريخ مثيلاً. فمن خلالها تقلّصت المسافات وتبادل البشر المعرفة عبر الحدود دون عناء...</textarea>
+        <div class="mt-3 flex items-center justify-between">
+          <span class="text-xs text-slate-400">243 كلمة</span>
+          <button class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2.5 rounded-xl text-sm font-bold transition-colors shadow-sm flex items-center gap-2">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            تصحيح المقال
+          </button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <!-- Score summary -->
+      <div class="grid grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 col-span-1 flex flex-col items-center justify-center">
+          <svg class="w-28 h-28 -rotate-90" viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#e2e8f0" stroke-width="10"/>
+            <circle cx="50" cy="50" r="40" fill="none" stroke="#2563eb" stroke-width="10"
+              stroke-dasharray="251" stroke-dashoffset="50" stroke-linecap="round"/>
+          </svg>
+          <div class="text-center -mt-20">
+            <div class="text-3xl font-black text-slate-800">32</div>
+            <div class="text-xs text-slate-400">من 40</div>
+          </div>
+          <div class="mt-12 text-center">
+            <div class="text-green-600 font-bold text-sm">🟢 ممتاز</div>
+            <div class="text-xs text-slate-400 mt-0.5">80%</div>
+          </div>
+        </div>
+
+        <div class="col-span-2 grid grid-cols-1 gap-3">
+          <!-- Criterion cards -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-100 px-4 py-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm font-medium text-slate-700">المحتوى والأفكار</span>
+              <span class="text-sm font-bold text-blue-600">8.5 / 10</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5">
+              <div class="bg-blue-500 h-1.5 rounded-full" style="width: 85%"></div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5 italic">"تُعدّ التكنولوجيا من أبرز مظاهر التطور…"</p>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-100 px-4 py-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm font-medium text-slate-700">التنظيم والبنية</span>
+              <span class="text-sm font-bold text-blue-600">7 / 10</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5">
+              <div class="bg-blue-500 h-1.5 rounded-full" style="width: 70%"></div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5 italic">"المقدمة جذابة، لكن الخاتمة تحتاج تعزيزاً"</p>
+          </div>
+
+          <div class="bg-white rounded-xl shadow-sm border border-slate-100 px-4 py-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-sm font-medium text-slate-700">اللغة والأسلوب</span>
+              <span class="text-sm font-bold text-yellow-500">6 / 10</span>
+            </div>
+            <div class="w-full bg-slate-100 rounded-full h-1.5">
+              <div class="bg-yellow-400 h-1.5 rounded-full" style="width: 60%"></div>
+            </div>
+            <p class="text-xs text-slate-400 mt-1.5 italic">"بعض الأخطاء النحوية في جمل متعددة"</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Critic comparison -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+        <div class="flex items-center justify-between mb-4">
+          <h3 class="font-bold text-slate-700">🔍 مقارنة الناقد</h3>
+          <span class="text-xs bg-green-50 text-green-700 px-3 py-1 rounded-full font-medium border border-green-200">اتفاق جيد — Δ 1.0 نقطة</span>
+        </div>
+        <div class="space-y-2">
+          <div class="flex items-center gap-3 text-sm">
+            <span class="text-slate-600 w-36 shrink-0">المحتوى والأفكار</span>
+            <div class="flex-1 grid grid-cols-2 gap-2">
+              <div class="bg-blue-50 rounded-lg px-3 py-1.5 text-center">
+                <div class="text-xs text-blue-400">أساسي</div>
+                <div class="font-bold text-blue-700">8.5</div>
+              </div>
+              <div class="bg-purple-50 rounded-lg px-3 py-1.5 text-center">
+                <div class="text-xs text-purple-400">ناقد</div>
+                <div class="font-bold text-purple-700">8.0</div>
+              </div>
+            </div>
+            <span class="text-green-600 font-medium text-xs w-12 text-left">Δ 0.5 ✓</span>
+          </div>
+          <div class="flex items-center gap-3 text-sm">
+            <span class="text-slate-600 w-36 shrink-0">التنظيم والبنية</span>
+            <div class="flex-1 grid grid-cols-2 gap-2">
+              <div class="bg-blue-50 rounded-lg px-3 py-1.5 text-center">
+                <div class="text-xs text-blue-400">أساسي</div>
+                <div class="font-bold text-blue-700">7.0</div>
+              </div>
+              <div class="bg-purple-50 rounded-lg px-3 py-1.5 text-center">
+                <div class="text-xs text-purple-400">ناقد</div>
+                <div class="font-bold text-purple-700">8.0</div>
+              </div>
+            </div>
+            <span class="text-yellow-600 font-medium text-xs w-12 text-left">Δ 1.0 !</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feedback -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <h3 class="font-bold text-slate-700 mb-3">💬 التغذية الراجعة</h3>
+        <p class="text-slate-600 text-sm leading-loose">
+          أبدعتَ في اختيار موضوع التكنولوجيا ومعالجته من زوايا متعددة، وقد تجلّى ذلك بوضوح في افتتاحيتك الجذابة التي شدّت انتباه القارئ منذ الأسطر الأولى. لاحظتُ كذلك حرصك على الاستشهاد بأمثلة واقعية مما يعكس وعيك بقضايا العصر.
+          <br /><br />
+          غير أنّ مقالك يحتاج إلى مزيد من العناية بالخاتمة؛ فهي تبدو مقتضبة قياساً بما بذلته في صلب الموضوع. تأمّل: كيف يمكنك ربط نهاية المقال بالسؤال الذي طرحته في المقدمة؟ هذا التوازن هو ما يمنح المقال تماسكه.
+        </p>
+        <div class="mt-5 pt-4 border-t border-slate-100">
+          <div class="text-sm font-bold text-slate-700 mb-3">🎯 الخطوات التالية</div>
+          <div class="space-y-2">
+            <div class="flex items-start gap-3 bg-blue-50 rounded-xl px-4 py-3">
+              <span class="bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center shrink-0 mt-0.5">1</span>
+              <span class="text-sm text-slate-700">أعد كتابة خاتمة المقال بحيث تستجيب للسؤال المطروح في المقدمة.</span>
+            </div>
+            <div class="flex items-start gap-3 bg-blue-50 rounded-xl px-4 py-3">
+              <span class="bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center shrink-0 mt-0.5">2</span>
+              <span class="text-sm text-slate-700">راجع الفقرة الثالثة للتأكد من صحة استخدام "إذ" و"حيث" نحوياً.</span>
+            </div>
+            <div class="flex items-start gap-3 bg-blue-50 rounded-xl px-4 py-3">
+              <span class="bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center shrink-0 mt-0.5">3</span>
+              <span class="text-sm text-slate-700">أضف شاهداً شعرياً أو قرآنياً يدعم فكرتك الرئيسية.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Agent Trace -->
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6">
+        <h3 class="font-bold text-slate-700 mb-5">🔎 مسار التنفيذ — Agent Trace</h3>
+        <div class="space-y-4">
+
+          <div class="relative agent-line flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-lg shrink-0 z-10">📝</div>
+            <div class="flex-1 pb-2">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-slate-700">Parsing</span>
+                <span class="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded">12 ms</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Normalized 243 words, 8 sentences</p>
+            </div>
+          </div>
+
+          <div class="relative agent-line flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-lg shrink-0 z-10">📚</div>
+            <div class="flex-1 pb-2">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-slate-700">Rubric-Loader</span>
+                <span class="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded">340 ms</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Loaded 5 criteria via RAG</p>
+            </div>
+          </div>
+
+          <div class="relative agent-line flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-yellow-100 flex items-center justify-center text-lg shrink-0 z-10">⭐</div>
+            <div class="flex-1 pb-2">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-slate-700">Scoring</span>
+                <span class="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded">4,210 ms</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Scored 5 criteria — total: 32.0</p>
+            </div>
+          </div>
+
+          <div class="relative agent-line flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center text-lg shrink-0 z-10">🔍</div>
+            <div class="flex-1 pb-2">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-slate-700">Critic</span>
+                <span class="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded">2,890 ms</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Max disagreement: 1.0 pts → OK ✓</p>
+            </div>
+          </div>
+
+          <div class="relative agent-line flex items-start gap-4">
+            <div class="w-10 h-10 rounded-full bg-green-100 flex items-center justify-center text-lg shrink-0 z-10">💬</div>
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <span class="font-semibold text-sm text-slate-700">Feedback</span>
+                <span class="text-xs text-slate-400 font-mono bg-slate-100 px-2 py-0.5 rounded">5,120 ms</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">Generated 87 word feedback + 3 steps</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </main>
+  </div>
+</body>
+</html>

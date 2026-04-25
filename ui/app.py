@@ -1,22 +1,6 @@
-"""
-Streamlit Demo — Rafid.
-
-واجهة الديمو للعرض أمام الحكام.
-
-الأقسام المتوقَّعة:
-    - Sidebar: إعدادات المقال (الصف، نوع المهمة، المادة).
-    - Main:
-        * منطقة إدخال المقال.
-        * زر "تقييم".
-        * نتائج:
-            - لوحة درجات لكل معيار + اقتباس مُبرّر.
-            - رسالة "مراجعة بشرية" إذا وُجد خلاف جوهري.
-            - قسم التغذية الراجعة + الخطوات التالية.
-        * **Agent Trace المرئي** — سلسلة بطاقات تُظهر ما فعله كل وكيل
-          زمنياً (نقطة تميّز بصرية للحكام).
-
-التشغيل:
-    $ streamlit run ui/app.py
-"""
-
-# TODO(#ui): بناء الواجهة بعد ربط LangGraph.
+# UI has moved to FastAPI + Tailwind CSS.
+# Run the app with:
+#
+#   uvicorn api.main:app --reload --port 8000
+#
+# Then open http://localhost:8000 in your browser.
